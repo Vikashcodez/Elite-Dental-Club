@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Dental Lab — Made for the Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fffbeb', 100: '#fef3c7', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' },
+                        dental: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #ffffff; color: #1c1917; }
+        h1, h2, h3, h4, .font-display { font-family: 'Playfair Display', serif; }
+        .font-reading { font-family: 'Crimson Pro', serif; }
+        
+        .gradient-text { 
+            background: linear-gradient(135deg, #b45309, #d97706, #f59e0b); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+        }
+
+        /* Dental Decorative Patterns */
+        .dental-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d97706' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .animate-fade-in { animation: fadeIn 1s ease-out forwards; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        
+        .service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); }
+        .service-icon { transition: transform 0.3s ease; }
+
+        .scroll-indicator { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); } 40% { transform: translateY(-10px) translateX(-50%); } 60% { transform: translateY(-5px) translateX(-50%); } }
+        
+        details summary::-webkit-details-marker { display: none; }
+        details summary { list-style: none; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f5f4; }
+        ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+        
+        .nav-active { color: #b45309 !important; font-weight: 600; }
+        
+        /* Toast */
+        .toast { transform: translateY(100px); opacity: 0; transition: all 0.4s ease; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        
+        /* Gallery */
+        .gallery-item img { transition: transform 0.7s ease, filter 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.08); }
+        
+        /* Custom Tooth Icon */
+        .tooth-icon { 
+            display: inline-block; 
+            width: 1em; 
+            height: 1em; 
+            vertical-align: middle; 
+            position: relative; 
+        }
+        .tooth-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: currentColor;
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 6 9 5 11C4 13 4 15 5 17C6 19 7 22 8 22C9 22 9.5 20 10 18C10.5 16 11 15 12 15C13 15 13.5 16 14 18C14.5 20 15 22 16 22C17 22 18 19 19 17C20 15 20 13 19 11C18 9 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z'/%3E%3C/svg%3E");
+            mask-repeat: no-repeat;
+            mask-size: contain;
+        }
+    </style>
+</head>
+<body class="dental-pattern">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-[100] bg-brand-700 text-white px-6 py-4 rounded-lg shadow-2xl flex items-center gap-3 max-w-sm">
+        <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
+        <span id="toast-message">Message sent successfully!</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-20 flex items-center transition-all duration-300 bg-white/80" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <!-- Tooth Logo SVG -->
+                <div class="w-10 h-10 rounded-full bg-brand-600 flex items-center justify-center shadow-md">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 6 9 5 11C4 13 4 15 5 17C6 19 7 22 8 22C9 22 9.5 20 10 18C10.5 16 11 15 12 15C13 15 13.5 16 14 18C14.5 20 15 22 16 22C17 22 18 19 19 17C20 15 20 13 19 11C18 9 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display text-xl font-semibold text-stone-800 group-hover:text-brand-700 transition-colors">ELITE</span>
+                    <span class="font-display text-xl font-semibold text-brand-600 ml-1">DENTAL LAB</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium uppercase tracking-wide text-stone-600 hover:text-brand-600 transition-colors nav-link">About</a>
+                <a href="#services" class="text-sm font-medium uppercase tracking-wide text-stone-600 hover:text-brand-600 transition-colors nav-link">Services</a>
+                <a href="#gallery" class="text-sm font-medium uppercase tracking-wide text-stone-600 hover:text-brand-600 transition-colors nav-link">Gallery</a>
+                <a href="#policy" class="text-sm font-medium uppercase tracking-wide text-stone-600 hover:text-brand-600 transition-colors nav-link">Policy</a>
+                <a href="#turnaround" class="text-sm font-medium uppercase tracking-wide text-stone-600 hover:text-brand-600 transition-colors nav-link">Turnaround</a>
+                <a href="#contact" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-full shadow-lg transition-all hover:shadow-xl">Contact Us</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-stone-600 hover:text-brand-600 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-300">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-stone-600 hover:text-brand-600 transition-colors">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#about" class="mobile-nav-link font-display text-2xl text-stone-700 hover:text-brand-600 transition-colors">About</a>
+        <a href="#services" class="mobile-nav-link font-display text-2xl text-stone-700 hover:text-brand-600 transition-colors">Services</a>
+        <a href="#gallery" class="mobile-nav-link font-display text-2xl text-stone-700 hover:text-brand-600 transition-colors">Gallery</a>
+        <a href="#policy" class="mobile-nav-link font-display text-2xl text-stone-700 hover:text-brand-600 transition-colors">Policy</a>
+        <a href="#turnaround" class="mobile-nav-link font-display text-2xl text-stone-700 hover:text-brand-600 transition-colors">Turnaround</a>
+        <a href="#contact" class="mobile-nav-link mt-4 px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-lg rounded-full transition-colors">Contact Us</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-gradient-to-b from-brand-50 to-white">
+        <!-- Decorative blobs -->
+        <div class="absolute top-20 right-0 w-96 h-96 bg-brand-100 rounded-full filter blur-3xl opacity-60 -z-0"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-dental-100 rounded-full filter blur-3xl opacity-60 -z-0"></div>
+        
+        <div class="relative z-10 text-center max-w-5xl mx-auto px-6">
+            <div class="mb-6 animate-fade-in flex justify-center items-center gap-4">
+                <div class="h-px w-12 bg-brand-300"></div>
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-100 px-4 py-2 rounded-full">Since 2002 · Abu Dhabi, UAE</span>
+                <div class="h-px w-12 bg-brand-300"></div>
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight mb-6 animate-fade-in-up">
+                <span class="text-stone-800">MADE FOR</span><br>
+                <span class="gradient-text">THE ELITE</span>
+            </h1>
+            <p class="text-lg md:text-xl font-light leading-relaxed text-stone-600 max-w-2xl mx-auto mb-10 animate-fade-in-up" style="animation-delay: 0.4s;">
+                Exceeding patients' expectations by providing the highest quality dental laboratory services. <strong>Every single tooth is a piece of art.</strong>
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.6s;">
+                <a href="#services" class="px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full shadow-lg transition-all hover:shadow-xl flex items-center gap-2">
+                    <span>Explore Services</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#contact" class="px-8 py-4 border border-stone-300 hover:border-brand-500 bg-white text-stone-700 font-medium rounded-full transition-all hover:shadow-md">
+                    Get in Touch
+                </a>
+            </div>
+            
+            <!-- Hero Image - Dental Clinic/Smile -->
+            <div class="mt-16 relative animate-fade-in-up" style="animation-delay: 0.8s;">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border-8 border-white transform rotate-1 hover:rotate-0 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80" alt="Modern Dental Clinic Interior" class="w-full h-[400px] md:h-[500px] object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/20 to-transparent"></div>
+                </div>
+                <!-- Floating Cards -->
+                <div class="absolute -left-4 md:left-10 top-1/3 bg-white p-4 rounded-xl shadow-xl flex items-center gap-3 animate-float border border-stone-100">
+                    <div class="w-12 h-12 bg-dental-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-dental-600"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-semibold text-stone-800">Certified</p>
+                        <p class="text-xs text-stone-500">Quality Assurance</p>
+                    </div>
+                </div>
+                <div class="absolute -right-4 md:right-10 bottom-1/4 bg-white p-4 rounded-xl shadow-xl flex items-center gap-3 animate-float border border-stone-100" style="animation-delay: -3s;">
+                    <div class="w-12 h-12 bg-brand-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="star" class="w-6 h-6 text-brand-600"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-semibold text-stone-800">22+ Years</p>
+                        <p class="text-xs text-stone-500">Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 scroll-indicator">
+            <div class="w-8 h-12 border-2 border-brand-400 rounded-full flex items-start justify-center p-2">
+                <div class="w-1.5 h-3 bg-brand-500 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-4 py-2 rounded-full">Who We Are</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-6">About <span class="gradient-text">Elite Dental Lab</span></h2>
+                <div class="h-1 w-24 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dental Technician at Work" class="rounded-2xl shadow-lg w-full h-48 object-cover hover:scale-105 transition-transform duration-500">
+                            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dental Crown Detail" class="rounded-2xl shadow-lg w-full h-64 object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dental Lab Equipment" class="rounded-2xl shadow-lg w-full h-64 object-cover hover:scale-105 transition-transform duration-500">
+                            <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Happy Patient Smile" class="rounded-2xl shadow-lg w-full h-48 object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-brand-100 rounded-2xl -z-10"></div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 border-2 border-dental-200 rounded-2xl -z-10"></div>
+                </div>
+                
+                <div>
+                    <h3 class="font-display text-3xl font-semibold mb-6 text-stone-800">Excellence Since 2002</h3>
+                    <p class="text-lg text-stone-600 leading-relaxed mb-6">
+                        On September 2002, Elite Dental Laboratory opened its doors for business guided by one principle: <span class="text-brand-600 font-semibold">Exceed patients' expectations</span> by providing the best quality services to dental practice.
+                    </p>
+                    <p class="text-lg text-stone-600 leading-relaxed mb-6">
+                        We are constantly striving to exceed your expectations and looking forward to implementing the latest technology for our valued customers.
+                    </p>
+                    <p class="text-lg text-stone-600 leading-relaxed mb-8">
+                        Our technical support team is comprised of individuals with vast dental laboratory experience. The result is the most dynamic approach to solving your casework requirements.
+                    </p>
+
+                    <!-- Mission & Vision Mini Cards -->
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:shadow-lg transition-shadow">
+                            <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center mb-4">
+                                <i data-lucide="target" class="w-6 h-6 text-brand-600"></i>
+                            </div>
+                            <h4 class="font-display text-xl font-semibold mb-2 text-stone-800">Our Mission</h4>
+                            <p class="text-stone-600 text-sm">To serve customers through defined service portfolio and ensure quality responsiveness.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:shadow-lg transition-shadow">
+                            <div class="w-12 h-12 rounded-full bg-dental-100 flex items-center justify-center mb-4">
+                                <i data-lucide="eye" class="w-6 h-6 text-dental-600"></i>
+                            </div>
+                            <h4 class="font-display text-xl font-semibold mb-2 text-stone-800">Our Vision</h4>
+                            <p class="text-stone-600 text-sm">To become the leading dental laboratory in the Middle East region.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Elite Section -->
+    <section class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-4 py-2 rounded-full">What Sets Us Apart</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-6">Why <span class="gradient-text">Elite Dental Lab</span></h2>
+                <p class="text-xl text-stone-600">Our door is always open… Come and experience the Elite difference!</p>
+                <div class="h-1 w-24 bg-brand-500 mx-auto rounded-full mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="service-card p-8 rounded-2xl bg-white border border-stone-100 shadow-sm hover:shadow-xl transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-100 flex items-center justify-center mb-6 group-hover:bg-brand-600 transition-colors">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors service-icon"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3 text-stone-800">Satisfaction Guarantee</h3>
+                    <p class="text-stone-600">100% satisfaction guaranteed with the latest dental technology and quality assurance.</p>
+                </div>
+                <div class="service-card p-8 rounded-2xl bg-white border border-stone-100 shadow-sm hover:shadow-xl transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-dental-100 flex items-center justify-center mb-6 group-hover:bg-dental-600 transition-colors">
+                        <i data-lucide="timer" class="w-8 h-8 text-dental-600 group-hover:text-white transition-colors service-icon"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3 text-stone-800">Chair Time Saver</h3>
+                    <p class="text-stone-600">Microscope check points help track and adhere to doctor specifications efficiently.</p>
+                </div>
+                <div class="service-card p-8 rounded-2xl bg-white border border-stone-100 shadow-sm hover:shadow-xl transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-100 flex items-center justify-center mb-6 group-hover:bg-brand-600 transition-colors">
+                        <i data-lucide="badge-check" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors service-icon"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3 text-stone-800">Consistent Quality</h3>
+                    <p class="text-stone-600">Quality ethic deeply rooted in our workforce drives us toward zero defects.</p>
+                </div>
+                <div class="service-card p-8 rounded-2xl bg-white border border-stone-100 shadow-sm hover:shadow-xl transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-dental-100 flex items-center justify-center mb-6 group-hover:bg-dental-600 transition-colors">
+                        <i data-lucide="heart-handshake" class="w-8 h-8 text-dental-600 group-hover:text-white transition-colors service-icon"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3 text-stone-800">Dependability</h3>
+                    <p class="text-stone-600">Certified technicians provide time-tested quality. Done right the first time!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-4 py-2 rounded-full">Our Expertise</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-6">Comprehensive <span class="gradient-text">Services</span></h2>
+                <div class="h-1 w-24 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-brand-200 hover:shadow-lg transition-all text-center group cursor-pointer" onclick="toggleService('crowns')">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-stone-200 flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all">
+                        <i data-lucide="circle-dot" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-2 text-stone-800">Crown & Bridges</h3>
+                    <p class="text-sm text-stone-500">PFM, High Precious, Semi & Non-Precious</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-brand-200 hover:shadow-lg transition-all text-center group cursor-pointer" onclick="toggleService('galvano')">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-stone-200 flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all">
+                        <i data-lucide="zap" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-2 text-stone-800">Galvano Crown</h3>
+                    <p class="text-sm text-stone-500">Electroforming Technology</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-brand-200 hover:shadow-lg transition-all text-center group cursor-pointer" onclick="toggleService('veneers')">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-stone-200 flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all">
+                        <i data-lucide="sparkles" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-2 text-stone-800">Laminate Veneers</h3>
+                    <p class="text-sm text-stone-500">Pure Porcelain Restorations</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-brand-200 hover:shadow-lg transition-all text-center group cursor-pointer" onclick="toggleService('zirconia')">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-stone-200 flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all">
+                        <i data-lucide="diamond" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-2 text-stone-800">Zirconia</h3>
+                    <p class="text-sm text-stone-500">Crown & Bridges, 1400 Mpa</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-brand-200 hover:shadow-lg transition-all text-center group cursor-pointer" onclick="toggleService('implants')">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-stone-200 flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all">
+                        <i data-lucide="pin" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-2 text-stone-800">Implants</h3>
+                    <p class="text-sm text-stone-500">Attachments & Integration</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-brand-200 hover:shadow-lg transition-all text-center group cursor-pointer" onclick="toggleService('removable')">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-stone-200 flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all">
+                        <i data-lucide="layers" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-2 text-stone-800">Removable</h3>
+                    <p class="text-sm text-stone-500">Titanium, Chrome Cobalt, Acrylic</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-brand-200 hover:shadow-lg transition-all text-center group cursor-pointer" onclick="toggleService('inlays')">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-stone-200 flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all">
+                        <i data-lucide="puzzle" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-2 text-stone-800">Inlays & Onlays</h3>
+                    <p class="text-sm text-stone-500">Porcelain & Composite</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-brand-200 hover:shadow-lg transition-all text-center group cursor-pointer" onclick="toggleService('more')">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-stone-200 flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:border-brand-600 transition-all">
+                        <i data-lucide="plus-circle" class="w-8 h-8 text-brand-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-2 text-stone-800">More Services</h3>
+                    <p class="text-sm text-stone-500">Splints, Guards, Ortho</p>
+                </div>
+            </div>
+
+            <!-- Service Detail Panels -->
+            <div id="service-crowns" class="service-detail hidden bg-stone-50 rounded-3xl p-8 md:p-12 mb-8 border border-stone-100">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Premium Quality</span>
+                        <h3 class="font-display text-3xl font-bold mb-4 text-stone-800 mt-2">Crown & Bridges Work</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">Porcelain fused to metal with porcelains that exhibit true opalescence and natural fluorescence for the most natural appearance.</p>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-white border border-stone-200"><span class="text-brand-600 font-semibold">High Precious:</span> DeguDent G (Yellow Gold), DeguDent U (White Gold)</div>
+                            <div class="p-4 rounded-xl bg-white border border-stone-200"><span class="text-brand-600 font-semibold">Semi Precious:</span> DeguDent DEVA4® (White Gold)</div>
+                            <div class="p-4 rounded-xl bg-white border border-stone-200"><span class="text-brand-600 font-semibold">Non Precious:</span> Heranium® (Heraeus Kulzer)</div>
+                        </div>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dental Crowns" class="w-full h-80 object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div id="service-zirconia" class="service-detail hidden bg-stone-50 rounded-3xl p-8 md:p-12 mb-8 border border-stone-100">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Metal-Free Excellence</span>
+                        <h3 class="font-display text-3xl font-bold mb-4 text-stone-800 mt-2">Zirconia Crown & Bridges</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">Free Metal Work — Allow us to exceed your expectations with Zirconia restorations.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check-circle" class="w-5 h-5 text-dental-500"></i> Superior aesthetics</li>
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check-circle" class="w-5 h-5 text-dental-500"></i> Highest flexural strength (1400 Mpa)</li>
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check-circle" class="w-5 h-5 text-dental-500"></i> Highest translucency</li>
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check-circle" class="w-5 h-5 text-dental-500"></i> Suitable for implant abutments</li>
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check-circle" class="w-5 h-5 text-dental-500"></i> Bridges up to 14 units</li>
+                        </ul>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Zirconia Crowns" class="w-full h-80 object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div id="service-implants" class="service-detail hidden bg-stone-50 rounded-3xl p-8 md:p-12 mb-8 border border-stone-100">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Predictable Results</span>
+                        <h3 class="font-display text-3xl font-bold mb-4 text-stone-800 mt-2">Implants & Attachments</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">Our ability to integrate clinical work and lab aspects assures confident and predictable results.</p>
+                        <h4 class="text-stone-800 font-semibold mb-3">Our Suppliers:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-stone-600 border border-stone-200">Nobel Bio-care</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-stone-600 border border-stone-200">Straumann</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-stone-600 border border-stone-200">Bego</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-stone-600 border border-stone-200">3I</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-sm text-stone-600 border border-stone-200">BIOHORIZONS</span>
+                        </div>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dental Implants" class="w-full h-80 object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder panels for other services -->
+            <div id="service-galvano" class="service-detail hidden bg-stone-50 rounded-3xl p-8 md:p-12 mb-8 border border-stone-100">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Electroforming</span>
+                        <h3 class="font-display text-3xl font-bold mb-4 text-stone-800 mt-2">Galvano Crown</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">Electroforming using Heraeus Kulzer Preciano IQ Machine. Porcelains that exhibit true opalescence and natural fluorescence.</p>
+                        <div class="p-4 rounded-xl bg-white border border-stone-200">
+                            <span class="text-brand-600 font-semibold">Key Benefit:</span> Gold electroforming for precise fit and exceptional margins.
+                        </div>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Galvano Crown" class="w-full h-80 object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div id="service-veneers" class="service-detail hidden bg-stone-50 rounded-3xl p-8 md:p-12 mb-8 border border-stone-100">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Aesthetic Dentistry</span>
+                        <h3 class="font-display text-3xl font-bold mb-4 text-stone-800 mt-2">Laminate Veneers</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">Pure porcelain restorations for a natural, beautiful smile.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check" class="w-5 h-5 text-brand-500"></i> Laminate Veneer</li>
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check" class="w-5 h-5 text-brand-500"></i> Lumineer Veneer</li>
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check" class="w-5 h-5 text-brand-500"></i> True opalescence</li>
+                        </ul>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Veneers" class="w-full h-80 object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div id="service-removable" class="service-detail hidden bg-stone-50 rounded-3xl p-8 md:p-12 mb-8 border border-stone-100">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Complete Solutions</span>
+                        <h3 class="font-display text-3xl font-bold mb-4 text-stone-800 mt-2">Removable Prosthetics</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">We work with you on case planning, design and estimate for predictable results.</p>
+                        <ul class="space-y-2">
+                            <li class="text-stone-700">• Titanium Frame</li>
+                            <li class="text-stone-700">• Chrome Cobalt Frame & Acrylic</li>
+                            <li class="text-stone-700">• Galvano Plate</li>
+                            <li class="text-stone-700">• Flexible Acrylic</li>
+                            <li class="text-stone-700">• Telescopic Bars & Crowns</li>
+                        </ul>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Prosthetics" class="w-full h-80 object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div id="service-inlays" class="service-detail hidden bg-stone-50 rounded-3xl p-8 md:p-12 mb-8 border border-stone-100">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Conservative Care</span>
+                        <h3 class="font-display text-3xl font-bold mb-4 text-stone-800 mt-2">Inlays & Onlays</h3>
+                        <p class="text-stone-600 leading-relaxed mb-6">Fabricated with porcelain or composite resin for natural-looking aesthetic results.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check" class="w-5 h-5 text-brand-500"></i> Last up to 30 years</li>
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check" class="w-5 h-5 text-brand-500"></i> Won't expand or contract with temperature</li>
+                            <li class="flex items-center gap-3 text-stone-700"><i data-lucide="check" class="w-5 h-5 text-brand-500"></i> Reinforces tooth structure</li>
+                        </ul>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Inlays" class="w-full h-80 object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div id="service-more" class="service-detail hidden bg-stone-50 rounded-3xl p-8 md:p-12 mb-8 border border-stone-100">
+                <h3 class="font-display text-2xl font-bold mb-8 text-stone-800">Additional Services</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-white border border-stone-200">
+                        <h4 class="text-brand-600 font-semibold mb-1 flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4"></i> Splints</h4>
+                        <p class="text-stone-600 text-sm">Horseshoe · Impact · Hard/Soft · Pankey</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-stone-200">
+                        <h4 class="text-brand-600 font-semibold mb-1 flex items-center gap-2"><i data-lucide="scan" class="w-4 h-4"></i> Diagnostic Waxing</h4>
+                        <p class="text-stone-600 text-sm">Precision diagnostic wax-ups</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-stone-200">
+                        <h4 class="text-brand-600 font-semibold mb-1 flex items-center gap-2"><i data-lucide="moon" class="w-4 h-4"></i> Night Guards</h4>
+                        <p class="text-stone-600 text-sm">Custom-fitted protection</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-stone-200">
+                        <h4 class="text-brand-600 font-semibold mb-1 flex items-center gap-2"><i data-lucide="sun" class="w-4 h-4"></i> Bleaching Trays</h4>
+                        <p class="text-stone-600 text-sm">Professional whitening trays</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-stone-200">
+                        <h4 class="text-brand-600 font-semibold mb-1 flex items-center gap-2"><i data-lucide="align-center" class="w-4 h-4"></i> Orthodontic Appliances</h4>
+                        <p class="text-stone-600 text-sm">Bite Openers & more</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-stone-200">
+                        <h4 class="text-brand-600 font-semibold mb-1 flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4"></i> Athletic Mouth Guards</h4>
+                        <p class="text-stone-600 text-sm">Custom sports protection</p>
+                    </div>
+                </div>
+                
+                <!-- Snoring Device Highlight -->
+                <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-brand-50 to-dental-50 border border-brand-100">
+                    <div class="flex flex-col md:flex-row items-start gap-6">
+                        <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="volume-x" class="w-8 h-8 text-brand-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display text-xl font-semibold mb-2 text-stone-800">Snoring Device</h4>
+                            <p class="text-stone-600 mb-4">How can I stop snoring? We have a good solution — oral appliance therapy from Elite Dental Lab. Most patients prefer it for its comfort and effectiveness.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-xs font-semibold bg-white text-brand-600 border border-brand-200 rounded-full">Comfortable</span>
+                                <span class="px-3 py-1 text-xs font-semibold bg-white text-dental-600 border border-dental-200 rounded-full">Healthy Sleep</span>
+                                <span class="px-3 py-1 text-xs font-semibold bg-white text-brand-600 border border-brand-200 rounded-full">Natural Breathing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-4 py-2 rounded-full">Portfolio</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-6">Lab <span class="gradient-text">Gallery</span></h2>
+                <p class="text-xl text-stone-600 italic">"Every single tooth is a piece of art"</p>
+                <div class="h-1 w-24 bg-brand-500 mx-auto rounded-full mt-6"></div>
+            </div>
+
+            <!-- Gallery Grid with Dental Images -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer h-64 md:h-80" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dental Crown Work" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-display text-lg">Crown & Bridges</span>
+                    </div>
+                </div>
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer h-64 md:h-80 md:col-span-2 md:row-span-2" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Smile Makeover" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <span class="text-brand-400 text-sm font-semibold uppercase tracking-wider">Featured</span>
+                            <span class="text-white font-display text-2xl block">Smile Transformation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer h-64 md:h-80" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Veneers" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-display text-lg">Veneers</span>
+                    </div>
+                </div>
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer h-64 md:h-80" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dental Implant" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-display text-lg">Implants</span>
+                    </div>
+                </div>
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer h-64 md:h-80" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dental Lab" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-display text-lg">Lab Work</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Section -->
+    <section id="policy" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-4 py-2 rounded-full">Commitment</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-6">Our <span class="gradient-text">Policy</span></h2>
+                <div class="h-1 w-24 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="space-y-4">
+                <details class="group bg-stone-50 rounded-2xl overflow-hidden hover:shadow-md transition-shadow" open>
+                    <summary class="p-6 cursor-pointer flex items-center justify-between bg-white">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center">
+                                <i data-lucide="award" class="w-5 h-5 text-brand-600"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-semibold text-stone-800">A. Superior Quality</h3>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-6 pb-6 ml-14 text-stone-600 leading-relaxed">
+                        Today we have clients from all parts of the world including Europe and Asia. We are committed to providing consistently world-class quality of restorations at reasonable prices.
+                    </div>
+                </details>
+
+                <details class="group bg-stone-50 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
+                    <summary class="p-6 cursor-pointer flex items-center justify-between bg-white">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-dental-100 flex items-center justify-center">
+                                <i data-lucide="truck" class="w-5 h-5 text-dental-600"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-semibold text-stone-800">B. Shipping</h3>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-6 pb-6 ml-14 text-stone-600 leading-relaxed">
+                        <p class="mb-2"><span class="text-brand-600 font-semibold">Abu Dhabi & Dubai:</span> Free pick-up and delivery.</p>
+                        <p><span class="text-brand-600 font-semibold">Outside U.A.E:</span> Clinic pays shipping to us; Elite Dental Lab pays return shipping. We recommend Aramex.</p>
+                    </div>
+                </details>
+
+                <details class="group bg-stone-50 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
+                    <summary class="p-6 cursor-pointer flex items-center justify-between bg-white">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center">
+                                <i data-lucide="credit-card" class="w-5 h-5 text-brand-600"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-semibold text-stone-800">C. Billing & Payment</h3>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-6 pb-6 ml-14 text-stone-600 leading-relaxed">
+                        Statement sent at end of month. Payment required within first five days of receiving bill. We accept checks in advance.
+                    </div>
+                </details>
+
+                <details class="group bg-stone-50 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
+                    <summary class="p-6 cursor-pointer flex items-center justify-between bg-white">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-dental-100 flex items-center justify-center">
+                                <i data-lucide="refresh-cw" class="w-5 h-5 text-dental-600"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-semibold text-stone-800">D. Remake</h3>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-6 pb-6 ml-14 text-stone-600 leading-relaxed">
+                        Handled case-by-case. If mistake is ours, we remake at <span class="text-brand-600 font-semibold">no charge</span>.
+                    </div>
+                </details>
+
+                <details class="group bg-stone-50 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
+                    <summary class="p-6 cursor-pointer flex items-center justify-between bg-white">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center">
+                                <i data-lucide="lock" class="w-5 h-5 text-brand-600"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-semibold text-stone-800">E. Confidentiality</h3>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-6 pb-6 ml-14 text-stone-600 leading-relaxed">
+                        Strict confidentiality policy. We never divulge your information to any third party.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Turnaround Time Section -->
+    <section id="turnaround" class="py-24 bg-stone-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-4 py-2 rounded-full">Efficiency</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-6">Lab Estimated <span class="gradient-text">Turnaround</span></h2>
+                <p class="text-lg text-stone-600">The day of taking impressions and delivery date is not considered a working day.<br>Six days is our working days per week.</p>
+                <div class="h-1 w-24 bg-brand-500 mx-auto rounded-full mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <span class="text-stone-700 font-medium">Custom Tray</span>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">2 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <span class="text-stone-700 font-medium">Bleaching Trays</span>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">3 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <span class="text-stone-700 font-medium">Bite Rims</span>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">2 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <span class="text-stone-700 font-medium">Removable Partial Denture</span>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">6 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <span class="text-stone-700 font-medium">Chrome Cobalt</span>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">7 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <span class="text-stone-700 font-medium">Post and Core</span>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">3 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <span class="text-stone-700 font-medium">PFM Crown</span>
+                        <span class="block text-xs text-stone-500 mt-0.5">1-2 units: 4 days · 3-7 units: 5 days</span>
+                    </div>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">4-6 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <span class="text-stone-700 font-medium">Zircon Crown</span>
+                        <span class="block text-xs text-stone-500 mt-0.5">1-2 units: 4 days · 3-7 units: 5 days</span>
+                    </div>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">4-6 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <span class="text-stone-700 font-medium">Implant</span>
+                        <span class="block text-xs text-stone-500 mt-0.5">1-5 units: 5 days</span>
+                    </div>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">5 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <span class="text-stone-700 font-medium">Veneers</span>
+                        <span class="block text-xs text-stone-500 mt-0.5">1-4 units: 5 days · 5-10 units: 6 days</span>
+                    </div>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">5-6 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <span class="text-stone-700 font-medium">Ortho Study Models</span>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">2 Days</span>
+                </div>
+                <div class="p-5 rounded-xl bg-white shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                    <span class="text-stone-700 font-medium">All Ortho Appliance</span>
+                    <span class="text-brand-600 font-display font-semibold bg-brand-50 px-3 py-1 rounded-full text-sm">4 Days</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-4 py-2 rounded-full">Reach Out</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-6">Contact <span class="gradient-text">Us</span></h2>
+                <p class="text-xl text-stone-600">Our door is always open. Come and experience the Elite difference!</p>
+                <div class="h-1 w-24 bg-brand-500 mx-auto rounded-full mt-6"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Contact Info -->
+                <div>
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start gap-5 p-6 rounded-2xl bg-stone-50 hover:bg-brand-50 transition-colors group">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-600 transition-colors">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-brand-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl font-semibold mb-1 text-stone-800">Location</h4>
+                                <p class="text-stone-600">P.O. Box: 46000, Abu Dhabi, UAE</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5 p-6 rounded-2xl bg-stone-50 hover:bg-dental-50 transition-colors group">
+                            <div class="w-14 h-14 rounded-2xl bg-dental-100 flex items-center justify-center flex-shrink-0 group-hover:bg-dental-600 transition-colors">
+                                <i data-lucide="phone" class="w-6 h-6 text-dental-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl font-semibold mb-1 text-stone-800">Telephone</h4>
+                                <p class="text-stone-600">+971 2 6765576</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5 p-6 rounded-2xl bg-stone-50 hover:bg-brand-50 transition-colors group">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-600 transition-colors">
+                                <i data-lucide="mail" class="w-6 h-6 text-brand-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl font-semibold mb-1 text-stone-800">Email</h4>
+                                <p class="text-stone-600">saadalzarif81@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="relative h-64 rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1572252000是什么回事?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Abu Dhabi" class="w-full h-full object-cover opacity-80">
+                        <!-- Fallback if image fails -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-100 to-dental-100 flex items-center justify-center">
+                            <div class="text-center">
+                                <i data-lucide="map-pin" class="w-10 h-10 text-brand-600 mx-auto mb-2"></i>
+                                <p class="font-display text-xl text-stone-800">Abu Dhabi, UAE</p>
+                                <p class="text-stone-600 text-sm">Elite Dental Lab HQ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-stone-50 p-8 md:p-10 rounded-3xl shadow-sm border border-stone-100">
+                    <form id="contact-form" class="space-y-6" onsubmit="handleSubmit(event)">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-stone-700 mb-2 uppercase tracking-wider">First Name</label>
+                                <input type="text" required class="w-full px-5 py-4 bg-white border border-stone-200 rounded-xl text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all placeholder-stone-400" placeholder="Dr. John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-stone-700 mb-2 uppercase tracking-wider">Last Name</label>
+                                <input type="text" required class="w-full px-5 py-4 bg-white border border-stone-200 rounded-xl text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all placeholder-stone-400" placeholder="Smith">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-700 mb-2 uppercase tracking-wider">Email</label>
+                            <input type="email" required class="w-full px-5 py-4 bg-white border border-stone-200 rounded-xl text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all placeholder-stone-400" placeholder="doctor@clinic.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-700 mb-2 uppercase tracking-wider">Service Interested In</label>
+                            <select class="w-full px-5 py-4 bg-white border border-stone-200 rounded-xl text-stone-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+                                <option value="">Select a service...</option>
+                                <option>Crown & Bridges</option>
+                                <option>Zirconia Crown & Bridges</option>
+                                <option>Implants</option>
+                                <option>Veneers</option>
+                                <option>Removable Prosthetics</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-700 mb-2 uppercase tracking-wider">Message</label>
+                            <textarea rows="4" class="w-full px-5 py-4 bg-white border border-stone-200 rounded-xl text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all placeholder-stone-400 resize-none" placeholder="Tell us about your case or inquiry..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-lg transition-all hover:shadow-xl flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10 mb-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-600 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 6 9 5 11C4 13 4 15 5 17C6 19 7 22 8 22C9 22 9.5 20 10 18C10.5 16 11 15 12 15C13 15 13.5 16 14 18C14.5 20 15 22 16 22C17 22 18 19 19 17C20 15 20 13 19 11C18 9 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display text-xl font-semibold">ELITE <span class="text-brand-500">DENTAL LAB</span></span>
+                    </div>
+                    <p class="text-stone-400 text-sm leading-relaxed">Exceeding patients' expectations by providing the best quality dental laboratory services since 2002.</p>
+                </div>
+                <div>
+                    <h4 class="font-display text-sm font-semibold uppercase tracking-widest text-stone-300 mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#about" class="block text-stone-400 hover:text-white text-sm transition-colors">About Us</a>
+                        <a href="#services" class="block text-stone-400 hover:text-white text-sm transition-colors">Services</a>
+                        <a href="#gallery" class="block text-stone-400 hover:text-white text-sm transition-colors">Gallery</a>
+                        <a href="#contact" class="block text-stone-400 hover:text-white text-sm transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display text-sm font-semibold uppercase tracking-widest text-stone-300 mb-4">Contact</h4>
+                    <div class="space-y-2 text-sm text-stone-400">
+                        <p>P.O. Box: 46000, Abu Dhabi, UAE</p>
+                        <p>Tel: +971 2 6765576</p>
+                        <p>Email: saadalzarif81@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-stone-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-stone-500 text-xs">&copy; 2024 Elite Dental Lab. All rights reserved.</p>
+                <p class="text-stone-500 text-xs">Made with precision in Abu Dhabi, UAE</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center transition-all opacity-0 translate-y-4 pointer-events-none shadow-xl">
+        <i data-lucide="chevron-up" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-[80] bg-black/95 hidden items-center justify-center p-4" style="backdrop-filter: blur(10px);">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-brand-500 transition-colors z-10">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain rounded-lg">
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+            mobileMenu.classList.add('translate-x-0');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-0');
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.style.background = 'rgba(255,255,255,0.95)';
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.style.background = 'rgba(255,255,255,0.8)';
+            }
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+
+        // Service Toggle
+        function toggleService(service) {
+            const panels = document.querySelectorAll('.service-detail');
+            let targetPanel = document.getElementById(`service-${service}`);
+            
+            panels.forEach(panel => {
+                if (panel === targetPanel) {
+                    if (panel.classList.contains('hidden')) {
+                        panel.classList.remove('hidden');
+                        setTimeout(() => {
+                            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 100);
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // Lightbox
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('lightbox')) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Form Submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            showToast('Thank you! Your message has been sent successfully. We will get back to you shortly.');
+            e.target.reset();
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+
+        // Scroll Reveal
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Active Nav Link
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href') === `#${current}`) link.classList.add('nav-active');
+            });
+        });
+    </script>
+</body>
+</html>
